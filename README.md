@@ -1,5 +1,42 @@
 # SharkTrust Private CA
 
+## Certificate automation for products built to last
+
+SharkCA automates HTTPS certificate enrollment, installation, and renewal for
+embedded web interfaces on private and air-gapped networks. It helps device
+manufacturers simplify commissioning and reduce recurring work for service teams
+throughout a product's operating life.
+
+Industrial controllers, wind turbine systems, and other connected products may
+remain in service for decades. Automated certificate management helps these
+products adapt as customers update their browsers and certificate policies.
+
+Apple's TLS validation enforces an **825-day maximum lifetime** for server
+certificates issued by private CAs, including those used by Safari and applications
+that rely on Apple's trust services. See
+[Apple's certificate requirements](https://support.apple.com/en-us/103769).
+SharkCA's default 90-day device certificates fit comfortably within this limit,
+with automatic renewal built into the client integration. Browser vendors may
+change their lifetime limits over time. SharkCA's
+[configurable certificate lifetimes](doc/operations.md#portal-configuration)
+let operators apply updated policies to new certificates through the same
+automated issuance and renewal process.
+
+- **Simplify installation and servicing.** Integrated clients obtain and install
+  certificates for new and replacement devices, reducing manual certificate-file
+  handling at each customer site.
+- **Keep certificate management local.** Run the portal on a Windows computer or
+  a dedicated embedded Linux computer. Certificate issuance and renewal can
+  operate entirely within an isolated network.
+- **Give customers control over trust.** Use a local private CA or an
+  [intermediate signed by the customer's CA](doc/user-manual.md#prepare-an-externally-signed-intermediate),
+  with certificate administration and device records managed through one portal.
+
+[Explore the user manual](doc/user-manual.md) or follow the setup steps below to
+bring automated certificate management into your product.
+
+## How SharkCA works
+
 SharkTrust Private CA (SharkCA) gives devices on private networks HTTPS
 certificates for names such as `controller.local`, local IPv4 addresses, or
 both. Mako and Xedge clients enroll and renew automatically through the
