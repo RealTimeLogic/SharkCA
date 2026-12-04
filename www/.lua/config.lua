@@ -8,7 +8,7 @@ assert(not config.notifications or type(require"loadconf".log)=="table","Email n
 local ca=source.ca or {}
 assert(not ca.curve or ca.curve=="P-256" or ca.curve=="P-384","CA curve must be P-256 or P-384")
 assert(not ca.commonName or type(ca.commonName)=="string" and #ca.commonName>0 and #ca.commonName<=48,"CA commonName required (up to 48 bytes)")
-config.ca={curve=ca.curve or "P-256",commonName=ca.commonName or "SharkTrust Private CA",rootLifetime=ca.rootLifetime or 315360000,leafLifetime=ca.leafLifetime or 7776000}
+config.ca={curve=ca.curve or "P-384",commonName=ca.commonName or "SharkTrust Private CA",rootLifetime=ca.rootLifetime or 315360000,leafLifetime=ca.leafLifetime or 7776000}
 for _,name in ipairs{"rootLifetime","leafLifetime"} do
    local value=config.ca[name]
    assert(type(value)=="number" and value%1==0 and value>=3600 and (name=="rootLifetime" or value<=31536000),"invalid CA lifetime")

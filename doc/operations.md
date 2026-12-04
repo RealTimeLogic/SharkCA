@@ -41,7 +41,7 @@ sharkca = {
 | `networkMode` | Optional string: `"wan"` or `"local"`; new database default `"wan"`. | Use one zone for local mode. For WAN, use a distinct portal domain per zone, all pointing to the same public VPS; devices are grouped by their observed public address (the Network's WAN address). Browser setup lets you choose the mode. An explicit value must match an existing database's saved mode. |
 | `notifications` | Optional boolean; `false`. | Set `true` to email diagnostics. Requires the [`log` table](#optional-email-notifications). Activity is recorded either way. |
 | `ca` | Optional table; defaults below. | Certificate policy, shared across the portal's independently keyed CAs. |
-| `ca.curve` | Optional string; `"P-256"`. | Also accepts `"P-384"`. Must match existing issuers: changing it prevents them from loading, rather than rotating their keys. |
+| `ca.curve` | Optional string, defaults to `"P-384"`. | Also accepts `"P-256"`. Existing issuers load only when the configured curve matches their stored key. |
 | `ca.commonName` | Optional string, 1-48 bytes; `"SharkTrust Private CA"`. | Base name for new zone roots; SharkCA adds a zone suffix. Does not rename existing CAs. |
 | `ca.rootLifetime` | Optional integer seconds; `315360000` (3650 days). | Validity of newly created or prepared replacement roots. No portal-imposed maximum. |
 | `ca.leafLifetime` | Optional integer seconds; `7776000` (90 days), maximum `31536000` (365 days). | Validity of new device certificates and private portal HTTPS certificates, subject to issuer expiry. |
